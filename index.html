@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDISKA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section>
+        <div class="wave">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="content">
+            <div class="text">
+                <h1>ЖДУ РЕДИСКУ</h1>
+
+                <div id="countdown-counter"></div>
+            </div>
+            <!-- Use it like any other HTML element -->
+            <model-viewer class="rediska" src="./base.glb" alt="avatar" shadow-intensity="1" camera-controls>
+            </model-viewer>
+
+
+        </div>
+    </section>
+
+
+    <!-- Import the component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+
+    <script>
+        // 1. Указываем целевую дату (9 марта 2026 года)
+        // Внимание: в JavaScript месяцы считаются с 0 (Январь=0, Февраль=1, Март=2)
+        const targetDate = new Date(2026, 2, 9); // 2026 год, Март (2), 9 число
+
+        // 2. Функция, которая обновляет счётчик
+        function updateCounter() {
+            const today = new Date(); // Сегодняшняя дата на компьютере пользователя
+
+            // Убираем время (часы, минуты, секунды) для точного подсчёта дней
+            today.setHours(0, 0, 0, 0);
+            targetDate.setHours(0, 0, 0, 0);
+
+            // Вычисляем разницу в миллисекундах
+            const diffTime = today - targetDate;
+
+            // Переводим миллисекунды в дни (1000 мс * 60 сек * 60 мин * 24 ч)
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+            // Получаем элемент, куда будем выводить текст
+            const displayElement = document.getElementById('countdown-counter');
+
+            if (displayElement) {
+                // Выводим фразу с нужным числом
+                displayElement.innerHTML = `ДЕНЬ: ${diffDays}`;
+            }
+        }
+
+        // 3. Запускаем функцию сразу при загрузке страницы
+        updateCounter();
+
+        // (Опционально) Можно обновлять счётчик раз в сутки, если страница долго открыта
+        // setInterval(updateCounter, 86400000); // 24 часа
+    </script>
+
+</body>
+
+</html>
