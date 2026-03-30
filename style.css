@@ -75,11 +75,12 @@ section .wave span:nth-child(3) {
     left: 50%;
     transform: translate(-50%, -80%);
     text-align: center;
+    font-size: 2rem;
 }
 
 
 
 .rediska{
-    width: 500px;
-    height: 500px;
+    width: 30rem;
+    height: 30rem;
 }
